@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO" monitorInterval="30">
+	<Properties>
+		<Property name="LOG_PATTERN">%d{yyy-MM-dd HH:mm:ss.SSS}{GMT+7} [%t] %-5level %logger{36} - %msg%n
+		</Property>
+		<Property name="LOG_ROLLING_PATTERN">%d{yyyy-MM-dd}-%i</Property>
+		<Property name="APP_LOG_ROOT">/Log Files</Property>
+		
+	</Properties>
+	<Appenders>
+		<Console name="Console" target="SYSTEM_OUT" follow="true">
+			<PatternLayout pattern="${LOG_PATTERN}" />
+		</Console>
+
+		<RollingFile name="appLogAuto"
+			fileName="${APP_LOG_ROOT}/auto-prod.log"
+			filePattern="${APP_LOG_ROOT}/auto-prod-${LOG_ROLLING_PATTERN}.log" 
+			ignoreExceptions="false">
+			<PatternLayout pattern="${LOG_PATTERN}" />
+			<Policies>
+				<OnStartupTriggeringPolicy />
+				<SizeBasedTriggeringPolicy size="10MB" />
+				<TimeBasedTriggeringPolicy/>
+			</Policies>
+			<DefaultRolloverStrategy max="1" />
+		</RollingFile>
+
+	</Appenders>
+	<Loggers>
+
+		<Logger name="com.autoprocessschedule" additivity="false">
+			<AppenderRef ref="appLogAuto" />
+			<AppenderRef ref="Console" />
+		</Logger>
+		<Logger name="oracle.jdbc" level="TRACE" additivity="false">
+			<AppenderRef ref="appLogAuto" />
+			<AppenderRef ref="Console" />
+		</Logger>
+		<Logger name="oracle.sql" level="TRACE" additivity="false">
+			<AppenderRef ref="appLogAuto" />
+			<AppenderRef ref="Console" />
+		</Logger>
+		<Root level="info">
+			<AppenderRef ref="Console" />
+		</Root>
+	</Loggers>
+</Configuration>

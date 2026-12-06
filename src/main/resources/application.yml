@@ -1,0 +1,43 @@
+server:
+  port: 8282
+
+spring:
+  application:
+    name: demo-kafka
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dbkafka
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    consumer:
+      group-id: user-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+kafka:
+  topic:
+    user:
+      name: user-topic
+      partitions: 3
+      replicas: 1
+    order:
+      name: order-topic
+      partitions: 5
+      replicas: 1
